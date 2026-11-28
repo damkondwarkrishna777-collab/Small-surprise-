@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little World of Gauri 🩵</title>
+<meta name="description" content="A little surprise made with love by Krishhhhh, just for Gauri.">
+<meta name="theme-color" content="#87CEEB">
+<meta property="og:title" content="A Little World of Gauri 🩵">
+<meta property="og:description" content="A little surprise is waiting for you ♡">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🩵%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#87CEEB;--white:#fff;--pink:#FFD6E7;--baby:#DDF4FF;--lav:#E6DDFF;--ink:#3b4a6b;--hand:'Caveat',cursive;--body:'Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(160deg,var(--baby),var(--lav) 50%,var(--pink));background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:var(--hand);font-weight:700}
+h2{font-size:clamp(2rem,6vw,3rem);text-align:center;margin-bottom:6px}
+.sub{text-align:center;margin-bottom:22px;opacity:.8}
+section{padding:70px 18px 40px;max-width:900px;margin:auto}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 8px 30px rgba(135,206,235,.35);padding:18px}
+button,.btn{font:600 1rem var(--body);border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,var(--sky),#b9a8ff);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px rgba(135,206,235,.6);display:inline-block}
+button:hover,.btn:hover{transform:translateY(-2px) scale(1.03)}
+button.ghost{background:var(--white);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b9a8ff;outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid #cfe;background:#fff;color:var(--ink);margin:4px 0}
+.center{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+/* loader + welcome */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--baby);transition:opacity .6s}
+#loader .h{font-size:4rem;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#welcome{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(160deg,var(--baby),var(--lav) 55%,var(--pink));transition:opacity .9s,transform .9s}
+#welcome.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#welcome h1{font-size:clamp(2.8rem,12vw,5.5rem);color:#4a6fa5}
+#welcome p{font-size:1.15rem;margin:8px 0 22px;max-width:420px}
+.bigheart{font-size:5rem;animation:beat 1.2s infinite;filter:drop-shadow(0 6px 12px rgba(255,150,190,.6))}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav b{font-family:var(--hand);font-size:1.5rem}
+#menu{display:flex;gap:4px}
+#menu a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:999px;font-size:.9rem}
+#menu a:hover{background:var(--pink)}
+#burger{display:none;padding:6px 14px;font-size:1.3rem}
+@media(max-width:760px){#burger{display:block}#menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.95);padding:10px;display:none}#menu.open{display:flex}}
+/* floating */
+#float{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#float span{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg)}}
+main,nav{position:relative;z-index:2}
+/* timeline */
+.tl{position:relative;padding-left:26px;border-left:3px dashed var(--sky);margin-left:8px}
+.card{position:relative;margin-bottom:16px}
+.card::before{content:"🩵";position:absolute;left:-43px;top:14px;font-size:1.1rem;background:#fff;border-radius:50%}
+.card h3{font-size:1.6rem}
+.x{position:absolute;right:10px;top:8px;padding:2px 9px;font-size:.8rem;background:var(--pink);color:var(--ink);box-shadow:none}
+.empty{opacity:.7;text-align:center;padding:14px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px;min-height:120px;max-height:420px;overflow:auto;padding:6px}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;position:relative;word-wrap:break-word}
+.msg.k{align-self:flex-end;background:var(--sky);color:#fff;border-bottom-right-radius:4px}
+.msg.g{align-self:flex-start;background:var(--pink);border-bottom-left-radius:4px}
+.msg small{display:block;opacity:.7;font-size:.7rem}
+.msg .x{position:static;margin-left:6px;float:right;padding:0 7px}
+/* envelope */
+.env{width:min(300px,86%);height:190px;margin:30px auto 0;position:relative;cursor:pointer;background:linear-gradient(var(--pink),#ffc3dc);border-radius:10px;box-shadow:0 10px 25px rgba(255,150,190,.5)}
+.env .flap{position:absolute;top:0;left:0;right:0;height:100px;background:#ffb5d3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .seal{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:2rem;z-index:4;transition:opacity .3s}
+.env.open .seal{opacity:0}
+#letter{max-height:0;overflow:hidden;transition:max-height 1.2s,padding .6s;font-family:var(--hand);font-size:1.55rem;line-height:1.5;white-space:pre-line;background:#fffdf8;border-radius:16px;margin-top:20px;padding:0 22px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+#letter.show{max-height:1200px;padding:24px 22px}
+/* reasons */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.flip{height:150px;perspective:700px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.flip i,.flip p{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;text-align:center;padding:12px;font-style:normal}
+.flip i{font-size:2.4rem;background:linear-gradient(135deg,var(--white),var(--lav));box-shadow:0 6px 16px rgba(135,206,235,.4)}
+.flip p{transform:rotateY(180deg);background:linear-gradient(135deg,var(--pink),var(--white));font-family:var(--hand);font-size:1.3rem;line-height:1.15}
+/* gift */
+.gift{font-size:7rem;cursor:pointer;display:inline-block;animation:wob 2s infinite;user-select:none}
+.gift.open{animation:none;transform:scale(1.2) rotate(-6deg)}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#giftmsg{display:none;font-family:var(--hand);font-size:1.7rem;line-height:1.4;margin-top:16px;white-space:pre-line}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:95;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* gallery */
+.pol{background:#fff;padding:10px 10px 6px;box-shadow:0 8px 20px rgba(0,0,0,.15);border:3px solid var(--pink);transition:transform .3s;position:relative}
+.pol:nth-child(odd){transform:rotate(-3deg)}.pol:nth-child(even){transform:rotate(3deg)}
+.pol:hover{transform:rotate(0) scale(1.06);z-index:3}
+.pol img,.pol .ph{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:var(--baby);font-size:2rem}
+.pol p{font-family:var(--hand);font-size:1.25rem;text-align:center;cursor:pointer;padding:4px}
+/* final */
+#final{min-height:90vh;display:grid;place-items:center;text-align:center}
+#final h2{font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;color:#4a6fa5}
+#final p{font-family:var(--hand);font-size:1.8rem;margin-top:20px}
+/* music */
+#player{position:fixed;bottom:12px;right:12px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;flex-wrap:wrap;max-width:calc(100vw - 24px)}
+#player button{padding:8px 14px}
+.eq{display:flex;gap:2px;align-items:flex-end;height:18px}
+.eq i{width:4px;height:6px;background:var(--sky);border-radius:2px}
+.playing .eq i{animation:eq .8s infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}
+@keyframes eq{to{height:18px}}
+#player input[type=range]{width:70px;padding:0;margin:0}
+#player small{max-width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* qr */
+#qrcard{max-width:360px;margin:20px auto;text-align:center;background:linear-gradient(160deg,var(--baby),var(--pink));border-radius:28px;padding:26px;border:4px solid #fff;box-shadow:0 10px 30px rgba(135,206,235,.5)}
+#qrbox{background:#fff;padding:14px;border-radius:18px;display:inline-block;min-width:150px;min-height:150px}
+#qrbox img,#qrbox canvas{display:block;max-width:100%}
+#qrcard p{font-family:var(--hand);font-size:1.6rem;line-height:1.2;margin-top:12px}
+@media print{body *{visibility:hidden}#qrcard,#qrcard *{visibility:visible}#qrcard{position:absolute;left:50%;top:20px;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;padding:30px 0 90px;font-family:var(--hand);font-size:1.4rem}
+</style>
+</head>
+<body>
+<div id="loader"><div class="h">🩵</div></div>
+
+<div id="welcome">
+  <div class="bigheart">🩵</div>
+  <h1>Hey Gauriiii! 🩵</h1>
+  <p>Krishhhhh has created a little world just for you. 🥹❤️</p>
+  <button id="openBtn">Open Your Surprise ♡</button>
+</div>
+
+<div id="float" aria-hidden="true"></div>
+
+<nav>
+  <b>Gauri’s World 🩵</b>
+  <button id="burger" class="ghost" aria-label="Menu">☰</button>
+  <div id="menu">
+    <a href="#story">Story</a><a href="#chat">Chats</a><a href="#letter-s">Letter</a><a href="#smile">Smile</a><a href="#gift">Gift</a><a href="#photos">Photos</a><a href="#qr">QR</a>
+  </div>
+</nav>
+
+<main>
+<section id="story">
+  <h2>Our Little Story 🩵</h2>
+  <p class="sub">Add your real memories here, one card at a time.</p>
+  <div class="tl" id="tl"></div>
+  <div class="glass">
+    <input id="sT" placeholder="Memory title">
+    <textarea id="sD" rows="3" placeholder="What happened? Write only what is true."></textarea>
+    <div class="center"><button id="sAdd">Add memory ♡</button></div>
+  </div>
+</section>
+
+<section id="chat">
+  <h2>Our Chat Memories 💌</h2>
+  <p class="sub">Add real messages that mean something.</p>
+  <div class="glass">
+    <div class="chat" id="chatBox"></div>
+    <select id="cWho"><option value="k">Krishhhhh</option><option value="g">Gauri</option></select>
+    <input id="cT" placeholder="Type a message you both remember">
+    <div class="center"><button id="cAdd">Add message ♡</button></div>
+  </div>
+</section>
+
+<section id="letter-s" class="center">
+  <h2>A Special Letter for Gauri 💗</h2>
+  <p class="sub">Tap the envelope.</p>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open letter"><div class="flap"></div><div class="seal">💗</div></div>
+  <div id="letter">Dear Gauri,
+
+I don’t know how to explain everything in words, but I want you to know that you are genuinely special.
+
+Sometimes I may not express everything perfectly, but I hope you always know that your happiness matters.
+
+Whenever you feel low, remember to smile. You deserve beautiful days, endless happiness and all the little things that make your heart happy.
+
+Thank you for being a special part of my world.
+
+With lots of love and care,
+Your Krishhhhh ❤️</div>
+</section>
+
+<section id="smile">
+  <h2>10 Reasons to Smile 🌸</h2>
+  <p class="sub">Tap each card.</p>
+  <div class="grid" id="reasons"></div>
+</section>
+
+<section id="gift" class="center">
+  <h2>Secret Gift Box 🎁</h2>
+  <p class="sub">Tap the box.</p>
+  <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Open gift">🎁</div>
+  <div id="giftmsg" class="glass">Surpriseeeee Gauriiii! 🥹❤️
+
+This little world is made with love by Krishhhhh, just for you.
+
+Always keep smiling. You are special. 🩵</div>
+</section>
+
+<section id="photos">
+  <h2>Photo Gallery 📸</h2>
+  <p class="sub">Add your real photos. They stay on this device only.</p>
+  <div class="grid" id="gal" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px"></div>
+  <div class="row"><label class="btn">Add photos ♡<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div>
+</section>
+
+<section id="final">
+  <div>
+    <h2>Some people make ordinary moments feel special... You are one of them, Gauri. 🩵</h2>
+    <p>Made with endless love by Krishhhhh ❤️</p>
+    <div class="row"><button id="burst">Shower me with hearts ♡</button></div>
+  </div>
+</section>
+
+<section id="qr">
+  <h2>QR Code Card 📱</h2>
+  <p class="sub">Publish the site first. On your live GitHub Pages address, the link fills in automatically.</p>
+  <div class="glass">
+    <input id="qrUrl" placeholder="https://yourname.github.io/gauri/" inputmode="url">
+    <div class="center"><button id="qrGen">Generate QR</button></div>
+  </div>
+  <div id="qrcard" style="display:none">
+    <div>🦋 🌸 🩵 🌸 🦋</div>
+    <div id="qrbox"></div>
+    <p>Hey Gauriiii! 🩵<br>Scan this...<br>A little surprise is waiting for you! ♡<br><br>With love,<br>Krishhhhh ❤️</p>
+  </div>
+  <div class="row" id="qrBtns" style="display:none"><button id="qrDl">Download PNG</button><button id="qrPr" class="ghost">Print</button></div>
+</section>
+<footer>Made with love by Krishhhhh 🩵</footer>
+</main>
+
+<div id="player" class="glass">
+  <div class="eq"><i></i><i></i><i></i></div>
+  <button id="pp" aria-label="Play or pause">▶</button>
+  <input type="range" id="vol" min="0" max="1" step=".05" value=".6" aria-label="Volume">
+  <input type="range" id="prog" min="0" max="100" value="0" aria-label="Progress">
+  <label class="btn ghost" style="padding:8px 12px">🎵<input type="file" id="song" accept="audio/*" hidden></label>
+  <small id="sname">Add your song</small>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Storage is full on this device. Remove a photo and try again.')}};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* loader + welcome */
+addEventListener('load',()=>setTimeout(()=>{$('#loader').style.opacity=0;setTimeout(()=>$('#loader').remove(),600)},900));
+$('#openBtn').onclick=()=>{$('#welcome').classList.add('gone');confetti(60);setTimeout(()=>$('#welcome').remove(),1000)};
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+$('#menu').onclick=()=>$('#menu').classList.remove('open');
+
+/* floating hearts, stars, flowers */
+(()=>{const f=$('#float'),e=['🩵','💗','✨','⭐','🌸','🦋','💕'];
+for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=e[i%e.length];
+s.style.left=Math.random()*100+'%';s.style.fontSize=14+Math.random()*18+'px';
+s.style.animationDuration=12+Math.random()*14+'s';s.style.animationDelay=-Math.random()*20+'s';f.appendChild(s)}})();
+
+/* confetti */
+function confetti(n=90){const c=['#87CEEB','#FFD6E7','#E6DDFF','#fff','#ff9ec4'];
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';
+d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];
+d.style.animationDuration=2+Math.random()*2.5+'s';d.style.animationDelay=Math.random()*.6+'s';
+document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}}
+
+/* story */
+let story=load('gStory',[]);
+function drawStory(){const t=$('#tl');t.innerHTML=story.length?'':'<div class="glass empty">No memories yet. Add your first one below. 🩵</div>';
+story.forEach((m,i)=>{const d=document.createElement('div');d.className='card glass';
+d.innerHTML=`<button class="x" aria-label="Delete">✕</button><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p>`;
+d.querySelector('.x').onclick=()=>{story.splice(i,1);save('gStory',story);drawStory()};t.appendChild(d)})}
+$('#sAdd').onclick=()=>{const t=$('#sT').value.trim(),d=$('#sD').value.trim();if(!t&&!d)return;
+story.push({t:t||'A little memory',d});save('gStory',story);$('#sT').value=$('#sD').value='';drawStory()};
+drawStory();
+
+/* chat */
+let chat=load('gChat',[]);
+function drawChat(){const b=$('#chatBox');b.innerHTML=chat.length?'':'<div class="empty">No messages yet. Add one below. 💌</div>';
+chat.forEach((m,i)=>{const d=document.createElement('div');d.className='msg '+m.w;
+d.innerHTML=`<small>${m.w=='k'?'Krishhhhh':'Gauri'}<button class="x" aria-label="Delete">✕</button></small>${esc(m.t)}`;
+d.querySelector('.x').onclick=()=>{chat.splice(i,1);save('gChat',chat);drawChat()};b.appendChild(d)});b.scrollTop=b.scrollHeight}
+$('#cAdd').onclick=()=>{const t=$('#cT').value.trim();if(!t)return;chat.push({w:$('#cWho').value,t});save('gChat',chat);$('#cT').value='';drawChat()};
+drawChat();
+
+/* envelope */
+const env=$('#env');
+const openEnv=()=>{env.classList.toggle('open');$('#letter').classList.toggle('show')};
+env.onclick=openEnv;env.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openEnv()}};
+
+/* reasons */
+const R=['Your smile can brighten someone’s whole day.','You deserve beautiful days.','Your happiness truly matters.','You are genuinely special.','Little things should make your heart happy.','Low days pass, and you are stronger than they feel.','You deserve endless happiness.','Someone cares about you more than words can say.','The world feels softer with you in it.','You make ordinary moments feel special.'];
+const E=['🌸','🩵','🦋','💗','🌷','✨','🌼','💕','🌺','⭐'];
+R.forEach((r,i)=>{const d=document.createElement('div');d.className='flip';d.tabIndex=0;
+d.innerHTML=`<div><i>${E[i]}</i><p>${r}</p></div>`;
+const f=()=>d.classList.toggle('on');d.onclick=f;d.onkeydown=e=>{if(e.key=='Enter')f()};$('#reasons').appendChild(d)});
+
+/* gift */
+const gb=$('#giftBox');
+const openGift=()=>{if(gb.classList.contains('open'))return;gb.classList.add('open');gb.textContent='🎉';confetti(140);$('#giftmsg').style.display='block'};
+gb.onclick=openGift;gb.onkeydown=e=>{if(e.key=='Enter')openGift()};
+$('#burst').onclick=()=>confetti(120);
+
+/* gallery */
+let pics=load('gPics',[]);
+function drawGal(){const g=$('#gal');g.innerHTML='';
+if(!pics.length){for(let i=0;i<4;i++)g.insertAdjacentHTML('beforeend','<div class="pol"><div class="ph">📷</div><p>Your photo here</p></div>')}
+pics.forEach((p,i)=>{const d=document.createElement('div');d.className='pol';
+d.innerHTML=`<button class="x" aria-label="Delete">✕</button><img alt="Memory photo" src="${p.s}"><p>${esc(p.c||'Tap to add a caption')}</p>`;
+d.querySelector('.x').onclick=()=>{pics.splice(i,1);save('gPics',pics);drawGal()};
+d.querySelector('p').onclick=()=>{const c=prompt('Caption',p.c||'');if(c!==null){p.c=c;save('gPics',pics);drawGal()}};g.appendChild(d)})}
+$('#photoIn').onchange=e=>{[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);pics.push({s:c.toDataURL('image/jpeg',.8),c:''});save('gPics',pics);drawGal()};im.src=r.result};r.readAsDataURL(f)});e.target.value=''};
+drawGal();
+
+/* music */
+const au=new Audio(),pp=$('#pp');au.volume=.6;
+$('#song').onchange=e=>{const f=e.target.files[0];if(!f)return;au.src=URL.createObjectURL(f);$('#sname').textContent=f.name;au.play().then(()=>{}).catch(()=>{})};
+pp.onclick=()=>{if(!au.src){$('#song').click();return}au.paused?au.play():au.pause()};
+au.onplay=()=>{pp.textContent='⏸';$('#player').classList.add('playing')};
+au.onpause=()=>{pp.textContent='▶';$('#player').classList.remove('playing')};
+$('#vol').oninput=e=>au.volume=e.target.value;
+au.ontimeupdate=()=>{if(au.duration)$('#prog').value=au.currentTime/au.duration*100};
+$('#prog').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+
+/* QR */
+const live=/^https?:/.test(location.protocol)&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname);
+if(live)$('#qrUrl').value=location.href.split('#')[0].replace(/index\.html$/,'');
+$('#qrGen').onclick=()=>{const u=$('#qrUrl').value.trim();
+if(!/^https:\/\/.+\..+/.test(u)){alert('Enter your real published https:// address first.');return}
+const b=$('#qrbox');b.innerHTML='';new QRCode(b,{text:u,width:256,height:256,correctLevel:QRCode.CorrectLevel.H,colorDark:'#1b4f72',colorLight:'#ffffff'});
+$('#qrcard').style.display='block';$('#qrBtns').style.display='flex'};
+$('#qrDl').onclick=()=>{const src=$('#qrbox canvas');if(!src)return;
+const S=1200,c=document.createElement('canvas');c.width=S;c.height=S;const x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,S,S);x.imageSmoothingEnabled=false;x.drawImage(src,100,100,S-200,S-200);
+const a=document.createElement('a');a.download='gauri-qr.png';a.href=c.toDataURL('image/png');a.click()};
+$('#qrPr').onclick=()=>print();
+</script>
+</body>
+</html>
